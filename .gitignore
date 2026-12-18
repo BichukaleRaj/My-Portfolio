@@ -1,0 +1,17 @@
+# Private profile source notes (kept locally only)
+*.txt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Optional logs & temp files
+*.log
+*.tmp
+
+# Uncomment below if you don't want to push raw unedited backup photos publicly:
+# UI1/assets/*-original.jpg
+# UI2/assets/*-original.jpg

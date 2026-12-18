@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj Sanjay Bichukale — AI/ML Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Raj Sanjay Bichukale — AI/ML Engineer & GenAI Builder studying B.E. Computer Engineering at SPPU, Pune."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Raj Sanjay Bichukale Home">
+        <span class="logo-ring">RB</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#focus">About</a>
+        <a href="#highlights">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SPLIT HERO + CONNECTED STATS STRIP -->
+    <section class="hero" id="home">
+      <div class="hero-glow-left" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-portrait-col">
+            <img
+              id="heroPortrait"
+              src="assets/raj-blazer-cutout.jpg"
+              alt="Raj Sanjay Bichukale portrait"
+            />
+          </div>
+
+          <div class="hero-copy-col">
+            <span class="hero-greeting" id="heroGreeting">Hello, I'm Raj</span>
+            <h1 class="hero-title" id="heroTitle">AI / ML Engineer</h1>
+            <p class="hero-subrole" id="heroSubRole"></p>
+            <p class="hero-bio" id="heroBio"></p>
+            <div class="hero-actions">
+              <div class="btn-skew-wrap">
+                <a href="#highlights" class="btn-olive-solid">About Me</a>
+              </div>
+              <a href="#projects" class="btn-text-link">View Projects &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connected horizontal stats strip matching reference -->
+        <div class="stats-bar reveal" id="statsBar"></div>
+      </div>
+    </section>
+
+    <!-- 3-CARD CORE FOCUS ("SERVICES" STYLE WITH ROTATED LIME BACKDROP) -->
+    <section class="focus-section" id="focus">
+      <div class="container reveal">
+        <h2 class="section-heading">What I Build</h2>
+        <div class="focus-grid" id="focusGrid"></div>
+        <div class="focus-footer-action">
+          <button type="button" class="lime-link-btn" id="openSkillsModalBtn">
+            Explore full skills matrix &amp; courses &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABBED HIGHLIGHTS STRIP (EXPERIENCE / EDUCATION / CERTIFICATIONS / GOALS) -->
+    <section class="highlights-section" id="highlights">
+      <div class="container reveal">
+        <h2 class="section-heading">Experience &amp; Background</h2>
+        <div class="highlight-tabs" role="tablist" aria-label="Profile sections">
+          <button type="button" class="tab-btn active" data-tab="experience" role="tab">Experience</button>
+          <button type="button" class="tab-btn" data-tab="education" role="tab">Education</button>
+          <button type="button" class="tab-btn" data-tab="certifications" role="tab">Certifications</button>
+          <button type="button" class="tab-btn" data-tab="beyond" role="tab">Goals &amp; Beyond</button>
+        </div>
+        <div class="highlights-grid" id="highlightsGrid"></div>
+        <div class="tab-dots" id="tabDots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 2x2 FEATURED PROJECTS -->
+    <section class="projects-section" id="projects">
+      <div class="container reveal">
+        <h2 class="section-heading">Featured Projects</h2>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER ("LET'S WORK TOGETHER ON YOUR NEXT PROJECT") -->
+    <section class="cta-section" id="contact">
+      <div class="container reveal">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <h2>Let's work together on<br />your next project</h2>
+            <p>Open to AI/ML internships, research collaborations, and building practical intelligent systems.</p>
+          </div>
+          <div class="cta-right">
+            <a href="mailto:rajbichukale2607@gmail.com" class="btn-lime" id="contactBtn">Contact</a>
+          </div>
+        </div>
+
+        <div class="contact-strip" id="contactStrip"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMAL CENTERED FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" class="brand-logo" aria-label="Back to top">
+        <span class="logo-ring">RB</span>
+      </a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#focus">About</a>
+        <a href="#highlights">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-note">&copy; <span id="yearSpan"></span> Raj Sanjay Bichukale &middot; Pune, India</p>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close modal">&times;</button>
+      <div class="modal-meta" id="modalMeta"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-flow" id="modalFlow"></div>
+      <div class="modal-section-label">Key Highlights</div>
+      <ul class="modal-bullets" id="modalBullets"></ul>
+      <div class="modal-section-label">Technologies</div>
+      <div class="modal-tech" id="modalTech"></div>
+      <div class="modal-repo-row" id="modalRepoRow"></div>
+      <div class="modal-note" id="modalNote"></div>
+    </div>
+  </div>
+
+  <!-- FULL SKILLS MATRIX MODAL -->
+  <div class="modal-backdrop" id="skillsModal" role="dialog" aria-modal="true" aria-labelledby="skillsModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeSkillsModal" aria-label="Close skills modal">&times;</button>
+      <div class="modal-meta">Verified Technical Profile</div>
+      <h3 class="modal-title" id="skillsModalTitle">Skills &amp; Courses</h3>
+      <p class="modal-summary">Grouped directly from verified resume entries and coursework.</p>
+      <div id="fullSkillsContainer"></div>
+      <div class="modal-section-label">Additional Courses Studied</div>
+      <ul class="modal-bullets" id="coursesList"></ul>
+    </div>
+  </div>
+
+  <!-- FLOATING "ASK RAJ" ASSISTANT -->
+  <button type="button" class="assistant-fab" id="assistantFab" aria-expanded="false" aria-controls="assistantDrawer">
+    <span>&#10022;</span>
+    <span>Ask Raj</span>
+  </button>
+
+  <section class="assistant-drawer" id="assistantDrawer" aria-label="Ask Raj Portfolio Assistant">
+    <div class="assistant-head">
+      <div>
+        <strong>Ask Raj's Portfolio</strong>
+        <span>Grounded in verified profile data</span>
+      </div>
+      <div class="assistant-head-actions">
+        <button type="button" class="assistant-clear-btn" id="clearAssistant" title="Clear chat">Reset</button>
+        <button type="button" class="modal-close" id="closeAssistant" style="position:static;width:28px;height:28px;" aria-label="Close assistant">&times;</button>
+      </div>
+    </div>
+    <div class="assistant-messages" id="assistantMessages"></div>
+    <div class="assistant-prompts">
+      <button type="button" class="quick-prompt" data-q="Tell me about Raj">About</button>
+      <button type="button" class="quick-prompt" data-q="Tell me about CampusAI">CampusAI</button>
+      <button type="button" class="quick-prompt" data-q="CampusAI benchmarks, metrics and team 17">CampusAI Stats</button>
+      <button type="button" class="quick-prompt" data-q="Tell me about Roamio">Roamio</button>
+      <button type="button" class="quick-prompt" data-q="Tell me about Fruit and Vegetable Quality Detector">Quality Detector</button>
+      <button type="button" class="quick-prompt" data-q="What is your internship experience?">FirebirdVR</button>
+      <button type="button" class="quick-prompt" data-q="Tell me about your leadership and assistant roles">Leadership</button>
+      <button type="button" class="quick-prompt" data-q="What are your skills?">Skills</button>
+      <button type="button" class="quick-prompt" data-q="What is your education and SGPA?">Education &amp; SGPA</button>
+      <button type="button" class="quick-prompt" data-q="What certifications do you have?">Certifications</button>
+      <button type="button" class="quick-prompt" data-q="What are your career goals?">Goals</button>
+      <button type="button" class="quick-prompt" data-q="What are your hobbies and interests?">Hobbies</button>
+      <button type="button" class="quick-prompt" data-q="How can I contact Raj?">Contact</button>
+    </div>
+    <form class="assistant-form" id="assistantForm">
+      <input type="text" id="assistantInput" placeholder="Ask about projects, skills, SGPA..." autocomplete="off" />
+      <button type="submit">Ask</button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
