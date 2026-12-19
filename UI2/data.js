@@ -10,6 +10,7 @@ window.UI2_DATA = {
     bio: "Final-year Computer Engineering student in Pune (2023–2027) focused on Artificial Intelligence, Machine Learning, and Data Analytics. I build practical RAG, Computer Vision, and LLM-powered applications using Python, PyTorch, and ChromaDB.",
     location: "Pune, Maharashtra, India",
     email: "rajbichukale2607@gmail.com",
+    enquiryEndpoint: "", // Optional: paste a Formspree / Web3Forms URL to receive submissions silently
     phone: "+91 9146035531",
     showPhone: true,
     showSchoolScores: true,

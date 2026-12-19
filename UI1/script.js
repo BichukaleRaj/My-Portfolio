@@ -52,7 +52,6 @@
   document.getElementById("quoteSignature").textContent = data.profile.shortSignature;
   document.getElementById("quoteFooter").textContent = data.profile.quoteFooter;
   document.getElementById("yearSpan").textContent = String(new Date().getFullYear());
-  document.getElementById("contactEmailCta").href = `mailto:${data.profile.email}`;
 
   // Hero portrait graceful fallback to clean editorial monogram silhouette SVG
   const heroPortrait = document.getElementById("heroPortrait");
@@ -355,6 +354,7 @@
   function closeModals() {
     projectModal.classList.remove("open");
     skillsModal.classList.remove("open");
+    if (enquiryModal) enquiryModal.classList.remove("open");
     document.body.style.overflow = "";
   }
 
@@ -389,6 +389,152 @@
   document.getElementById("closeSkillsModal").addEventListener("click", closeModals);
   skillsModal.addEventListener("click", (e) => {
     if (e.target === skillsModal) closeModals();
+  });
+
+  // 8b. Send Enquiry Modal
+  const enquiryModal = document.getElementById("enquiryModal");
+  const enquiryForm = document.getElementById("enquiryForm");
+  const enquiryError = document.getElementById("enquiryError");
+  const enquirySuccess = document.getElementById("enquirySuccess");
+  const enquirySuccessText = document.getElementById("enquirySuccessText");
+  const enquiryMailtoLink = document.getElementById("enquiryMailtoLink");
+  let lastEnquirySummary = "";
+
+  function openEnquiryModal() {
+    enquiryModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("enqName").focus();
+  }
+
+  function readEnquiryValues() {
+    return {
+      name: document.getElementById("enqName").value.trim(),
+      email: document.getElementById("enqEmail").value.trim(),
+      phone: document.getElementById("enqPhone").value.trim(),
+      organization: document.getElementById("enqOrg").value.trim(),
+      address: document.getElementById("enqAddress").value.trim(),
+      message: document.getElementById("enqMessage").value.trim(),
+    };
+  }
+
+  function formatEnquiryText(v) {
+    return [
+      `Client Name: ${v.name}`,
+      `Email Address: ${v.email}`,
+      `Contact Number: ${v.phone}`,
+      `Organization: ${v.organization || "N/A"}`,
+      `Address: ${v.address}`,
+      v.message ? `Message: ${v.message}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
+
+  function validateEnquiry(v) {
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email);
+    const phoneDigits = v.phone.replace(/\D/g, "");
+    const checks = [
+      ["enqName", v.name.length >= 2, "Please enter your full name."],
+      ["enqEmail", emailOk, "Please enter a valid email address."],
+      ["enqPhone", phoneDigits.length >= 7, "Please enter a valid contact number."],
+      ["enqAddress", v.address.length >= 4, "Please enter your address."],
+    ];
+    let firstMsg = "";
+    checks.forEach(([id, ok, msg]) => {
+      const input = document.getElementById(id);
+      input.classList.toggle("invalid", !ok);
+      if (!ok && !firstMsg) firstMsg = msg;
+    });
+    return firstMsg;
+  }
+
+  document.getElementById("openEnquiryBtn").addEventListener("click", openEnquiryModal);
+  document.getElementById("closeEnquiryModal").addEventListener("click", closeModals);
+  enquiryModal.addEventListener("click", (e) => {
+    if (e.target === enquiryModal) closeModals();
+  });
+
+  enquiryForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = readEnquiryValues();
+    const err = validateEnquiry(v);
+    if (err) {
+      enquiryError.textContent = err;
+      return;
+    }
+    enquiryError.textContent = "";
+    const summary = formatEnquiryText(v);
+    lastEnquirySummary = summary;
+
+    const subject = encodeURIComponent(`Portfolio Enquiry from ${v.name}`);
+    const body = encodeURIComponent(summary);
+    const mailtoHref = `mailto:${data.profile.email}?subject=${subject}&body=${body}`;
+    enquiryMailtoLink.href = mailtoHref;
+
+    if (data.profile.enquiryEndpoint) {
+      const btn = document.getElementById("enquirySubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      try {
+        const res = await fetch(data.profile.enquiryEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(v),
+        });
+        if (!res.ok) throw new Error("Request failed");
+        enquiryForm.hidden = true;
+        enquirySuccess.hidden = false;
+        enquirySuccessText.textContent =
+          "Your enquiry has been sent directly to Raj. You can also copy a copy of your details below.";
+        showToast("Enquiry sent!");
+      } catch {
+        enquiryForm.hidden = true;
+        enquirySuccess.hidden = false;
+        enquirySuccessText.textContent =
+          "Could not submit automatically—click Open Mail App or Copy Summary to send it to Raj.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Enquiry →";
+      }
+      return;
+    }
+
+    enquiryForm.hidden = true;
+    enquirySuccess.hidden = false;
+    enquirySuccessText.textContent =
+      "Your enquiry details are formatted and ready. Click Open Mail App to email Raj directly, or Copy Summary to paste anywhere.";
+    window.location.href = mailtoHref;
+    showToast("Enquiry prepared!");
+  });
+
+  document.getElementById("copyEnquiryBtn").addEventListener("click", () => {
+    const v = readEnquiryValues();
+    const err = validateEnquiry(v);
+    if (err) {
+      enquiryError.textContent = err;
+      return;
+    }
+    enquiryError.textContent = "";
+    const txt = formatEnquiryText(v);
+    navigator.clipboard?.writeText(txt).then(
+      () => showToast("Enquiry details copied!"),
+      () => showToast("Select and copy your details manually.")
+    );
+  });
+
+  document.getElementById("copyEnquiryDoneBtn").addEventListener("click", () => {
+    navigator.clipboard?.writeText(lastEnquirySummary).then(
+      () => showToast("Enquiry summary copied!"),
+      () => showToast("Could not copy automatically.")
+    );
+  });
+
+  document.getElementById("newEnquiryBtn").addEventListener("click", () => {
+    enquiryForm.reset();
+    enquiryForm.querySelectorAll(".invalid").forEach((n) => n.classList.remove("invalid"));
+    enquiryError.textContent = "";
+    enquirySuccess.hidden = true;
+    enquiryForm.hidden = false;
   });
 
   window.addEventListener("keydown", (e) => {

@@ -195,10 +195,10 @@
             <p class="contact-copy">
               I'm open to AI/ML internships, research collaborations, and building practical intelligent applications.
             </p>
-            <a href="mailto:rajbichukale2607@gmail.com" class="contact-cta" id="contactEmailCta">
+            <button type="button" class="contact-cta" id="openEnquiryBtn">
               <span class="contact-cta-circle" aria-hidden="true">&rarr;</span>
-              <span>Send a Message</span>
-            </a>
+              <span>Send Enquiry</span>
+            </button>
           </div>
 
           <div class="contact-links" id="contactLinks"></div>
@@ -303,6 +303,69 @@
       <button type="submit">Ask</button>
     </form>
   </section>
+
+  <!-- SEND ENQUIRY MODAL -->
+  <div class="modal-backdrop" id="enquiryModal" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+    <div class="modal-card enquiry-modal-card">
+      <button type="button" class="modal-close" id="closeEnquiryModal" aria-label="Close enquiry modal">&times;</button>
+      <div class="modal-header-tag">Client &amp; Collaboration Enquiry</div>
+      <h3 class="modal-title" id="enquiryModalTitle">Send Enquiry</h3>
+      <p class="modal-summary">
+        Share your details below to discuss an internship, project, or collaboration.
+      </p>
+
+      <form class="enquiry-form" id="enquiryForm" novalidate>
+        <div class="enquiry-grid">
+          <div class="form-field">
+            <label for="enqName">Full Name <span class="req">*</span></label>
+            <input type="text" id="enqName" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="form-field">
+            <label for="enqEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="enqEmail" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="enquiry-grid">
+          <div class="form-field">
+            <label for="enqPhone">Contact Number <span class="req">*</span></label>
+            <input type="tel" id="enqPhone" name="phone" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-field">
+            <label for="enqOrg">Organization Name <span class="opt">(Optional)</span></label>
+            <input type="text" id="enqOrg" name="organization" placeholder="Company / College / Team" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="enqAddress">Address <span class="req">*</span></label>
+          <textarea id="enqAddress" name="address" rows="2" placeholder="Street, City, State, PIN / Country" required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="enqMessage">Enquiry Details <span class="opt">(Optional)</span></label>
+          <textarea id="enqMessage" name="message" rows="2" placeholder="Briefly describe your project, role, or timeline"></textarea>
+        </div>
+
+        <div class="enquiry-error" id="enquiryError" role="alert"></div>
+
+        <div class="enquiry-actions">
+          <button type="submit" class="enquiry-submit-btn" id="enquirySubmitBtn">Send Enquiry &rarr;</button>
+          <button type="button" class="enquiry-secondary-btn" id="copyEnquiryBtn">Copy Details</button>
+        </div>
+      </form>
+
+      <div class="enquiry-success" id="enquirySuccess" hidden>
+        <strong>Enquiry ready!</strong>
+        <p id="enquirySuccessText"></p>
+        <div class="enquiry-actions" style="margin-top:14px;">
+          <a class="enquiry-submit-btn" id="enquiryMailtoLink" href="#">Open Mail App &rarr;</a>
+          <button type="button" class="enquiry-secondary-btn" id="copyEnquiryDoneBtn">Copy Summary</button>
+          <button type="button" class="enquiry-secondary-btn" id="newEnquiryBtn">Send Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

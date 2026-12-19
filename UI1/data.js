@@ -17,6 +17,7 @@ window.PORTFOLIO_DATA = {
     location: "Pune, India",
     locationFull: "Pune, Maharashtra, India",
     email: "rajbichukale2607@gmail.com",
+    enquiryEndpoint: "", // Optional: paste a Formspree / Web3Forms URL to receive submissions silently
     phone: "+91 9146035531",
     showPhone: true, // Set false to hide phone number publicly
     showSchoolScores: true, // Set false to hide HSC/SSC scores publicly
